@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>La Sweet | Confeitaria e café em Divinópolis</title>
+<meta name="description" content="Croissants, pão de queijo, doces de vitrine e café no Centro de Divinópolis. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rufina:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--mad:#2e1b12;--mad2:#4a2d1e;--rosa:#e9aab6;--rosa2:#f6d6dc;--vin:#8a2b48;--cobre:#e0a06a;--creme:#fcf3ec;--tx:#2e1b12}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Jost,system-ui,sans-serif;color:var(--tx);background:var(--creme);padding-bottom:0}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Rufina,serif;font-weight:700;line-height:1.05}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+.rot{font:600 13px/1 Jost;letter-spacing:.16em;text-transform:uppercase;color:var(--vin);margin-bottom:14px}
+.esc .rot{color:var(--cobre)}
+.esc{background:var(--mad);color:var(--creme)}
+.rs{background:var(--rosa)}
+h2{font-size:clamp(34px,8vw,58px);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--vin);color:#fff;font:600 17px Jost;text-decoration:none;border-radius:4px}
+.btn.cl{background:var(--creme);color:var(--mad)}
+.btn.ln{background:none;border:2px solid currentColor;color:inherit}
+/* barra */
+.bar{position:sticky;top:0;z-index:20;background:var(--mad);color:var(--creme)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.bar b{font:700 22px Rufina}
+.bar a.btn{min-height:40px;padding:0 18px;font-size:15px}
+/* topo */
+.topo{padding:0;background:var(--mad);color:var(--creme)}
+.topo .ph{aspect-ratio:4/3.4;overflow:hidden}
+.topo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.topo .tx{padding:40px 0 56px}
+.topo h1{font-size:clamp(44px,12vw,92px);margin-bottom:18px}
+.topo h1 em{color:var(--rosa);font-style:italic}
+.topo p{max-width:34ch;font-size:19px;margin-bottom:28px;color:#f1dfd5}
+.topo .bt{display:flex;gap:12px;flex-wrap:wrap}
+.nota{display:flex;gap:14px;align-items:center;margin-top:28px;font-size:15px;color:#f1dfd5}
+.nota strong{font:700 44px Rufina;color:var(--cobre)}
+/* faixa */
+.faixa{background:var(--rosa);padding:26px 0;overflow:hidden;white-space:nowrap}
+.faixa p{font:italic 700 clamp(24px,6vw,36px) Rufina;color:var(--mad);white-space:normal;text-align:center}
+/* vitrine */
+.itens{display:grid;gap:36px;margin-top:36px}
+.it .pic{aspect-ratio:4/5;overflow:hidden;background:var(--rosa2)}
+.it .pic img{width:100%;height:100%;object-fit:cover}
+.it h3{font-size:30px;margin:18px 0 6px}
+.it p{margin-bottom:16px;max-width:44ch}
+.it .btn{min-height:46px;padding:0 22px;font-size:16px}
+/* frase */
+.fr{text-align:center}
+.fr p{font:700 clamp(30px,7.4vw,60px)/1.12 Rufina;max-width:18ch;margin:0 auto}
+/* salao */
+.salao{display:grid;gap:32px}
+.salao .pic{overflow:hidden}
+.salao .pic img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.salao p{font-size:19px;max-width:40ch;margin-bottom:16px}
+.dois{display:grid;gap:14px;margin-top:36px}
+.dois .pic{aspect-ratio:5/4;overflow:hidden}.dois img{width:100%;height:100%;object-fit:cover}
+.gal{display:grid;gap:14px;margin-top:30px}
+.gal .pic{overflow:hidden;aspect-ratio:4/5}.gal img{width:100%;height:100%;object-fit:cover}
+/* depoimentos */
+.dp{display:grid;gap:22px;margin-top:30px}
+.dp blockquote{background:var(--creme);padding:30px 26px;border-radius:4px}
+.dp blockquote p{font:italic 400 24px/1.3 Rufina;margin-bottom:16px}
+.dp cite{font:600 14px Jost;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--vin)}
+/* pedido */
+[data-pedido] fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+[data-pedido] legend{font:700 26px Rufina;margin-bottom:14px;padding:0}
+[data-pedido] label:has(input[type=checkbox]){display:flex;align-items:center;padding:12px 14px;border:2px solid rgba(252,243,236,.35);border-radius:4px;font-weight:500}
+[data-pedido] label:has(input[type=checkbox]:checked){background:var(--rosa);border-color:var(--rosa);color:var(--mad)}
+[data-pedido] label:has(:focus-visible){outline:3px solid var(--cobre);outline-offset:2px}
+[data-pedido] input[type=text]{display:block;margin:8px 0 18px;padding:0 14px;border:2px solid rgba(252,243,236,.35);background:transparent;color:var(--creme);border-radius:4px;font-family:Jost}
+[data-pedido] input[type=text]::placeholder{color:#cdb5a8}
+[data-msg]{background:rgba(252,243,236,.1);padding:16px;border-radius:4px;margin-bottom:20px;font-size:16px}
+/* duvidas */
+details{border-bottom:2px solid var(--mad)}
+summary{font:700 22px Rufina;padding:10px 0}
+details p{padding:0 0 20px;max-width:60ch}
+/* horario */
+.hr{display:grid;gap:36px}
+.hr dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:18px}
+.hr dt{font-weight:600}.hr dd{margin:0}
+.hr address{font-style:normal;font-size:20px;margin-bottom:22px}
+footer{background:var(--mad);color:#e9d6ca;padding:36px 0 110px;font-size:15px}
+.fix{position:fixed;left:16px;right:16px;bottom:14px;z-index:30;transform:translateY(170%);transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.fix.on{transform:none}
+@media(min-width:900px){
+ section{padding:112px 0}
+ .topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100vh,860px)}
+ .topo .ph{order:2;aspect-ratio:auto;height:100%}
+ .topo .tx{order:1;padding:0 56px 0 max(20px,calc((100vw - 1120px)/2));align-self:center}
+ .itens{grid-template-columns:1fr 1fr;gap:56px 40px}
+ .it:nth-child(odd){margin-top:0}.it:nth-child(even){margin-top:70px}
+ .it:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+ .salao{grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+ .dois{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr 1fr}
+ .dp{grid-template-columns:1fr 1fr}
+ .hr{grid-template-columns:1fr 1fr}
+ .fix{display:none}
+}
+</style></head><body>
+<header class="bar"><div class="w"><b>La Sweet</b><a class="btn" data-btn data-botao-topo href="#pedido">Fazer pedido</a></div></header>
+
+<section class="topo"><div class="ph" data-entra="foto"><div class="pic"><img src="img/morango.jpg" alt="Croissant recheado com creme e morangos" width="1400" height="1050"></div></div>
+<div class="tx w"><p class="rot" data-abre="0" style="color:var(--cobre)">Confeitaria e café · Centro de Divinópolis</p>
+<h1 data-abre="1">Croissant, café e <em>doce</em> de vitrine.</h1>
+<p data-abre="2">Para o café da tarde, o encontro de amigas ou aquele doce que você merece hoje.</p>
+<div class="bt" data-abre="3" data-cta-topo><a class="btn cl" data-btn href="#pedido">Montar meu pedido</a><a class="btn ln" data-btn href="#vitrine">Ver a vitrine</a></div>
+<div class="nota" data-abre="4"><strong>4,6</strong><span>nota no Google<br>90 avaliações de clientes</span></div></div></section>
+
+<div class="faixa"><p>Um lugar lindo para parar um pouco.</p></div>
+
+<section id="vitrine"><div class="w"><p class="rot">A vitrine</p><h2>O que sai do balcão</h2><p style="max-width:44ch">Escolha o que vai hoje e mande o pedido pronto no WhatsApp. Valores e o que está disponível a gente passa na conversa.</p>
+<div class="itens">
+<article class="it" data-entra="foto"><div class="pic"><img src="img/morango2.jpg" alt="Croissant com creme e morangos" loading="lazy" width="900" height="900"></div><h3>Croissant de morango</h3><p>Morangos inteiros sobre creme, no croissant feito para o lanche que vira sobremesa.</p><a class="btn" data-btn href="https://wa.me/5537991114767?text=Oi%2C%20La%20Sweet!%20Vim%20pelo%20site%20e%20quero%20o%20croissant%20de%20morango.%20Pode%20me%20passar%20o%20valor%3F">Pedir este</a></article>
+<article class="it" data-entra="foto"><div class="pic"><img src="img/croissant.jpg" alt="Croissant dourado no papel La Sweet" loading="lazy" width="1400" height="1400"></div><h3>Croissant</h3><p>Dourado e folheado, servido no papel da casa. Para comer ali ou levar.</p><a class="btn" data-btn href="https://wa.me/5537991114767?text=Oi%2C%20La%20Sweet!%20Vim%20pelo%20site%20e%20quero%20croissant.%20Quais%20sabores%20tem%20hoje%3F">Pedir este</a></article>
+<article class="it" data-entra="foto"><div class="pic"><img src="img/pao.jpg" alt="Tigela de pães de queijo" loading="lazy" width="1000" height="800"></div><h3>Pão de queijo</h3><p>Quentinho, na tigela, do jeito que combina com o café.</p><a class="btn" data-btn href="https://wa.me/5537991114767?text=Oi%2C%20La%20Sweet!%20Vim%20pelo%20site%20e%20quero%20p%C3%A3o%20de%20queijo.%20Pode%20me%20passar%20o%20valor%3F">Pedir este</a></article>
+<article class="it" data-entra="foto"><div class="pic"><img src="img/doces.jpg" alt="Doces e copinhos na vitrine" loading="lazy" width="1100" height="700"></div><h3>Doces de vitrine</h3><p>Copinhos, tortinhas e bombons para escolher olhando. Para a mesa ou para presentear.</p><a class="btn" data-btn href="https://wa.me/5537991114767?text=Oi%2C%20La%20Sweet!%20Vim%20pelo%20site%20e%20quero%20doces%20da%20vitrine.%20O%20que%20tem%20hoje%3F">Pedir este</a></article>
+<article class="it" data-entra="foto"><div class="pic"><img src="img/cafe.jpg" alt="Café coado e suco gelado na mesa" loading="lazy" width="900" height="800"></div><h3>Café e suco</h3><p>Café passado na xícara de porcelana, ou um suco gelado para acompanhar.</p><a class="btn" data-btn href="https://wa.me/5537991114767?text=Oi%2C%20La%20Sweet!%20Vim%20pelo%20site%20e%20quero%20caf%C3%A9%20ou%20suco.%20O%20que%20tem%20hoje%3F">Pedir este</a></article>
+</div></div></section>
+
+<section class="rs fr"><div class="w"><p data-palavras>Tem hora em que a gente só precisa de uma mesa bonita, um croissant e um café.</p></div></section>
+
+<section class="esc"><div class="w salao"><div data-entra="foto"><div class="pic"><img src="img/f3.jpg" alt="Salão da La Sweet com mesas e luminárias" loading="lazy" width="900" height="1200"></div></div>
+<div data-entra="sobe"><p class="rot">A casa</p><h2>Rosa, madeira e luz acesa</h2><p>Uma cliente escreveu que o lugar faz a gente se sentir na casa da Barbie. É um salão para ir com a família ou com as amigas, sem pressa.</p><p>Fica na R. Cel. João Notini, 759, no Centro de Divinópolis.</p><a class="btn cl" data-btn href="#horario">Como chegar</a></div></div></section>
+
+<section><div class="w"><p class="rot">Para a mesa</p><h2>Olhe antes de escolher</h2><p style="max-width:44ch">A vitrine fica logo na entrada, com os doces do dia à vista.</p>
+<div class="dois" style="grid-template-columns:1fr;max-width:640px"><div class="pic" data-entra="foto"><div class="pic"><img src="img/vitrine.jpg" alt="Vitrine de doces da La Sweet" loading="lazy" width="1400" height="1200"></div></div></div></div></section>
+
+<section class="rs"><div class="w"><p class="rot" style="color:var(--mad)">Galeria</p><h2>Um cantinho para voltar</h2>
+<div class="gal"><div class="pic" data-entra="foto"><div class="pic"><img src="img/f0.jpg" alt="Balcão e vitrine com sacola La Sweet" loading="lazy" width="900" height="1200"></div></div><div class="pic" data-entra="foto"><div class="pic"><img src="img/f4.jpg" alt="Vaso de flores e cardápio na mesa" loading="lazy" width="900" height="1200"></div></div><div class="pic" data-entra="foto"><div class="pic"><img src="img/papel.jpg" alt="Croissant no papel La Sweet" loading="lazy" width="1000" height="1000"></div></div></div></div></section>
+
+<section class="esc"><div class="w"><p class="rot">Quem foi</p><h2>Quem deu 5 estrelas</h2>
+<div class="dp"><blockquote style="color:var(--mad)"><p>“Ótima confeitaria. Recomendo o bombom de morango. Delicioso”</p><cite>Cristina L. · no Google</cite></blockquote>
+<blockquote style="color:var(--mad)"><p>“Um lugar muito aconchegante e produtos deliciosos. Amei!”</p><cite>Larissa L. · no Google</cite></blockquote></div></div></section>
+
+<section id="pedido"><div class="w" style="max-width:640px"><div class="esc" style="padding:36px 24px;border-radius:6px">
+<p class="rot">Pedido</p><h2 style="font-size:clamp(32px,8vw,46px)">Monte o seu pedido</h2>
+<form data-pedido="5537991114767" data-oi="Oi, La Sweet! Vim pelo site e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="O que tem hoje e qual o valor?">
+<fieldset><legend>O que vai hoje?</legend>
+<label><input type="checkbox" value="croissant de morango" checked>Croissant de morango</label>
+<label><input type="checkbox" value="croissant">Croissant</label>
+<label><input type="checkbox" value="pão de queijo">Pão de queijo</label>
+<label><input type="checkbox" value="doces da vitrine">Doces da vitrine</label>
+<label><input type="checkbox" value="café">Café</label>
+<label><input type="checkbox" value="suco">Suco</label></fieldset>
+<label for="det">Algum detalhe? (opcional)</label><input id="det" type="text" maxlength="160" placeholder="Para quando, para quantas pessoas">
+<p data-msg aria-live="polite">Oi, La Sweet! Vim pelo site e quero fazer um pedido.</p>
+<a class="btn cl" data-btn data-envia href="https://wa.me/5537991114767" target="_blank" rel="noopener" style="width:100%">Enviar no WhatsApp</a></form></div></div></section>
+
+<section style="padding-top:0"><div class="w" style="max-width:760px"><p class="rot">Dúvidas</p><h2>Antes de pedir</h2>
+<details><summary>Como faço o pedido?</summary><p>Marque o que quer no “Monte o seu pedido” e toque em enviar. A mensagem já vai pronta para o WhatsApp da La Sweet.</p></details>
+<details><summary>Quanto custa?</summary><p>Os valores a gente passa na conversa do WhatsApp, porque o que tem no balcão muda.</p></details>
+<details><summary>Tem entrega?</summary><p>Pergunte no WhatsApp.</p></details>
+<details><summary>Qual o horário?</summary><p>De segunda a sexta, das 12h às 18h30. Sábado, das 9h às 18h. Domingo fechado.</p></details>
+<details><summary>Onde fica?</summary><p>R. Cel. João Notini, 759, Centro, Divinópolis, MG.</p></details>
+<details><summary>Posso comer no local?</summary><p>Sim, tem salão com mesas. Se for em grupo, avise no WhatsApp antes.</p></details></div></section>
+
+<section id="horario" class="rs"><div class="w hr"><div><p class="rot" style="color:var(--mad)">Horário e endereço</p><h2>Passe por aqui</h2><address>R. Cel. João Notini, 759<br>Centro, Divinópolis, MG<br>35500-017</address><a class="btn" data-btn href="https://maps.google.com/?cid=3972271179808318324" target="_blank" rel="noopener">Abrir no mapa</a></div>
+<dl><dt>Segunda a sexta</dt><dd>12h às 18h30</dd><dt>Sábado</dt><dd>9h às 18h</dd><dt>Domingo</dt><dd>Fechado</dd><dt>WhatsApp</dt><dd>(37) 99111-4767</dd></dl></div></section>
+<footer><div class="w">La Sweet · Confeitaria e café · Divinópolis, MG</div></footer>
+<a class="btn fix" id="fix" data-btn href="#pedido">Fazer pedido no WhatsApp</a>
+<script>var f=document.getElementById('fix');addEventListener('scroll',function(){f.classList.toggle('on',scrollY>700)},{passive:true})</script>
+<script src="kit.js" defer></script>
+</body></html>
